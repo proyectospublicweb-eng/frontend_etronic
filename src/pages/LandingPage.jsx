@@ -307,6 +307,21 @@ const PLANNER_HIGHLIGHTS = [
   },
 ];
 
+const WEB_CRM_HIGHLIGHTS = [
+  {
+    title: "Diseño Web Profesional",
+    detail: "Sitios modernos, responsivos y optimizados para convertir visitantes en clientes.",
+  },
+  {
+    title: "Sistemas CRM a la Medida",
+    detail: "Prospectos, embudos de venta, atención y posventa con procesos completos.",
+  },
+  {
+    title: "Entrega y Soporte",
+    detail: "Desarrollo llave en mano, integrado a tu operación con soporte continuo.",
+  },
+];
+
 const MAIN_FEATURES = [
   {
     icon: IconLifeRing,
@@ -521,10 +536,17 @@ function LandingPage() {
     ) {
       scrollTarget = "omnicanal-destacado";
     } else if (
+      q.includes("web") ||
+      q.includes("página") ||
+      q.includes("pagina") ||
+      q.includes("sitio") ||
+      q.includes("crm")
+    ) {
+      scrollTarget = "web-crm-destacado";
+    } else if (
       q.includes("planificador") ||
       q.includes("kanban") ||
       q.includes("gantt") ||
-      q.includes("crm") ||
       q.includes("dashboard")
     ) {
       scrollTarget = "planificador-destacado";
@@ -977,6 +999,36 @@ function LandingPage() {
           <div
             data-parallax-section="0.2"
             className="pointer-events-none absolute -left-28 top-[46%] h-96 w-96 rounded-full bg-blue-500/[0.12] blur-3xl"
+          />
+
+          {/* Sección Destacada post-slider: Enfoque Visual en Desarrollo Web y Sistemas CRM */}
+          <FeatureSpotlightSection
+            id="web-crm-destacado"
+            variant="showcase"
+            image="/images/web-crm-showcase.svg"
+            imageAlt="Visualización de un sitio web profesional y un sistema CRM desarrollados por Etronic"
+            imageBadge="Diseño Web + Sistemas CRM"
+            imageSide="left"
+            eyebrow="Desarrollo Web & Sistemas a la Medida"
+            eyebrowIcon={IconDesktop}
+            titlePrefix="Sitios Web Profesionales y "
+            titleHighlight="Sistemas CRM a tu Medida"
+            titleSuffix=""
+            description="Diseñamos y desarrollamos páginas web y sitios completos con diseños profesionales, rápidos y adaptados a tu marca, además de sistemas CRM con servicios y procesos completos para gestionar prospectos, ventas, atención y posventa en un solo lugar. Tú te enfocas en tu negocio; nosotros dejamos la tecnología lista y funcionando."
+            highlights={WEB_CRM_HIGHLIGHTS}
+            primaryCta={{
+              label: "Cotizar Sitio Web o CRM",
+              onClick: () =>
+                openProjectChat(
+                  "Hola Etronic, me interesa el servicio de desarrollo de páginas web profesionales y/o un sistema CRM a la medida con procesos completos. Quisiera una cotización y resolver algunas dudas sobre el proyecto: ",
+                ),
+            }}
+            secondaryCta={{
+              label: "Planifica tu Solución",
+              href: "/planificador",
+              target: "_blank",
+              rel: "noopener noreferrer",
+            }}
           />
 
           {/* Sección Destacada post-slider: Enfoque Visual en Hub Omnicanal y Redes */}
